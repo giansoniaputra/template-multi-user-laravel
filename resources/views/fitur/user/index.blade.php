@@ -10,7 +10,7 @@
                             <div class="card-header">
                                 <div class="row d-flex justify-content-between">
                                     <h4 class="card-title">Daftar User</h4>
-                                    <a href="{{ route('register') }}" type="button" class="btn btn-info btn-sm waves-effect waves-light">Tambah</a>
+                                    <button type="button" class="btn btn-info btn-sm waves-effect waves-light" id="btn-add-data">Tambah</button>
                                 </div>
                             </div>
                             <div class="card-body">
@@ -20,6 +20,7 @@
                                             <th>No</th>
                                             <th>Nama</th>
                                             <th>Email</th>
+                                            <th>Role</th>
                                             <th>Option</th>
                                         </tr>
                                     </thead>

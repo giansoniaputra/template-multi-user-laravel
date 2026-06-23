@@ -22,11 +22,11 @@
                         </a>
                     </div>
                     <div class="col-sm-3">
-                        <a href="/jenis-obat">
+                        <a href="/kategori-produk">
                             <div class="card text-white bg-info" style="cursor: pointer">
                                 <div class="card-body">
                                     <blockquote class="card-bodyquote mb-0">
-                                        <h3 class="card-title text-white">JENIS OBAT</h3>
+                                        <h3 class="card-title text-white">KATEGORI PRODUK</h3>
 
                                     </blockquote>
                                 </div>

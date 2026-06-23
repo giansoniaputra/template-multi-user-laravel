@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\JenisObat;
+use App\Models\KategoriProduk;
 use Illuminate\Http\Request;
-use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Validator;
+use Yajra\DataTables\Facades\DataTables;
 
-class JenisObatController extends Controller
+class KategoriProdukController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -15,9 +15,10 @@ class JenisObatController extends Controller
     public function index()
     {
         $data = [
-            'title' => 'JENIS OBAT'
+            'title' => 'KATEGORI PRODUK',
         ];
-        return view('fitur.jenis-obat.index', $data);
+
+        return view('fitur.kategori-produk.index', $data);
     }
 
     /**
@@ -34,27 +35,28 @@ class JenisObatController extends Controller
     public function store(Request $request)
     {
         $rules = [
-            'jenis_obat' => 'required',
+            'name' => 'required',
         ];
         $pesan = [
-            'jenis_obat.required' => 'Jenis obat tidak boleh kosong',
+            'name.required' => 'Nama kategori produk tidak boleh kosong',
         ];
         $validator = Validator::make($request->all(), $rules, $pesan);
         if ($validator->fails()) {
             return response()->json(['errors' => $validator->errors()])->setStatusCode(400);
         } else {
             $data = [
-                'jenis_obat' => $request->jenis_obat
+                'name' => $request->name,
             ];
-            JenisObat::create($data);
-            return response()->json(['success' => "Jenis obat berhasil ditambahkan!"]);
+            KategoriProduk::create($data);
+
+            return response()->json(['success' => 'Kategori produk berhasil ditambahkan!']);
         }
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(JenisObat $jenisObat)
+    public function show(KategoriProduk $kategoriProduk)
     {
         //
     }
@@ -62,51 +64,55 @@ class JenisObatController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(JenisObat $jenisObat)
+    public function edit(KategoriProduk $kategoriProduk)
     {
-        return response()->json(['data' => $jenisObat]);
+        return response()->json(['data' => $kategoriProduk]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, JenisObat $jenisObat)
+    public function update(Request $request, KategoriProduk $kategoriProduk)
     {
         $rules = [
-            'jenis_obat' => 'required',
+            'name' => 'required',
         ];
         $pesan = [
-            'jenis_obat.required' => 'Jenis obat tidak boleh kosong',
+            'name.required' => 'Nama kategori produk tidak boleh kosong',
         ];
         $validator = Validator::make($request->all(), $rules, $pesan);
         if ($validator->fails()) {
             return response()->json(['errors' => $validator->errors()])->setStatusCode(400);
         } else {
             $data = [
-                'jenis_obat' => $request->jenis_obat
+                'name' => $request->name,
             ];
-            JenisObat::where('id', $jenisObat->id)->update($data);
-            return response()->json(['success' => "Jenis obat berhasil diubah"]);
+            KategoriProduk::where('id', $kategoriProduk->id)->update($data);
+
+            return response()->json(['success' => 'Kategori produk berhasil diubah']);
         }
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(JenisObat $jenisObat)
+    public function destroy(KategoriProduk $kategoriProduk)
     {
-        JenisObat::destroy($jenisObat->id);
-        return response()->json(['success' => "Jenis obat berhasil dihapus"]);
+        KategoriProduk::destroy($kategoriProduk->id);
+
+        return response()->json(['success' => 'Kategori produk berhasil dihapus']);
     }
 
     public function dataTables(Request $request)
     {
-        $query = JenisObat::all();
+        $query = KategoriProduk::all();
+
         return DataTables::of($query)->addColumn('action', function ($row) {
             $actionBtn =
                 '
-    <button class="btn btn-rounded btn-sm btn-warning text-dark edit-button" title="Edit Data" data-id="' . $row->id . '"><i class="fas fa-edit"></i></button>
-    <button class="btn btn-rounded btn-sm btn-danger text-white delete-button" title="Hapus Data" data-id="' . $row->id . '" data-token="' . csrf_token() . '"><i class="fas fa-trash-alt"></i></button>';
+    <button class="btn btn-rounded btn-sm btn-warning text-dark edit-button" title="Edit Data" data-id="'.$row->id.'"><i class="fas fa-edit"></i></button>
+    <button class="btn btn-rounded btn-sm btn-danger text-white delete-button" title="Hapus Data" data-id="'.$row->id.'" data-token="'.csrf_token().'"><i class="fas fa-trash-alt"></i></button>';
+
             return $actionBtn;
         })->make(true);
     }

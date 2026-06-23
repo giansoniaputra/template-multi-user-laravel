@@ -55,21 +55,6 @@ class User extends Authenticatable
 
     public function hasPermission($permissionName): bool
     {
-        // Handle old string-based role system for backward compatibility
-        if (isset($this->attributes['role']) && is_string($this->attributes['role'])) {
-            // For ADMIN, grant all permissions
-            if ($this->attributes['role'] === 'ADMIN') {
-                return true;
-            }
-            // For other roles, check specific permissions
-            $role = Role::where('name', $this->attributes['role'])->first();
-            if ($role) {
-                return $role->hasPermission($permissionName);
-            }
-            return false;
-        }
-        
-        // New role_id-based system
         if (!$this->role) {
             return false;
         }
@@ -78,12 +63,6 @@ class User extends Authenticatable
 
     public function hasRole($roleName): bool
     {
-        // Handle old string-based role system
-        if (isset($this->attributes['role']) && is_string($this->attributes['role'])) {
-            return $this->attributes['role'] === $roleName;
-        }
-        
-        // New role_id-based system
         return $this->role && $this->role->name === $roleName;
     }
 }

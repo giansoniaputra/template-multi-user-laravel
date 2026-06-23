@@ -16,7 +16,8 @@ class UserController extends Controller
     public function index()
     {
         $data = [
-            'title' => 'USER MANAGEMENT'
+            'title' => 'USER MANAGEMENT',
+            'roles' => \App\Models\Role::all()
         ];
         return view('fitur.user.index', $data);
     }
@@ -38,6 +39,7 @@ class UserController extends Controller
             'name' => 'required',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:6',
+            'role_id' => 'required|exists:roles,id',
         ];
         $pesan = [
             'name.required' => 'Nama tidak boleh kosong',
@@ -46,6 +48,8 @@ class UserController extends Controller
             'email.unique' => 'Email sudah terdaftar',
             'password.required' => 'Password tidak boleh kosong',
             'password.min' => 'Password minimal 6 karakter',
+            'role_id.required' => 'Role tidak boleh kosong',
+            'role_id.exists' => 'Role tidak valid',
         ];
         $validator = Validator::make($request->all(), $rules, $pesan);
         if ($validator->fails()) {
@@ -55,6 +59,7 @@ class UserController extends Controller
                 'name' => $request->name,
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
+                'role_id' => $request->role_id,
             ];
             User::create($data);
             return response()->json(['success' => "User berhasil ditambahkan!"]);
@@ -85,20 +90,23 @@ class UserController extends Controller
         $rules = [
             'name' => 'required',
             'email' => 'required|email|unique:users,email,' . $user->id,
+            'role_id' => 'required|exists:roles,id',
         ];
         $pesan = [
             'name.required' => 'Nama tidak boleh kosong',
             'email.required' => 'Email tidak boleh kosong',
             'email.email' => 'Format email tidak valid',
             'email.unique' => 'Email sudah terdaftar',
+            'role_id.required' => 'Role tidak boleh kosong',
+            'role_id.exists' => 'Role tidak valid',
         ];
-        
+
         // Jika password diisi, tambahkan validasi password
         if ($request->filled('password')) {
             $rules['password'] = 'min:6';
             $pesan['password.min'] = 'Password minimal 6 karakter';
         }
-        
+
         $validator = Validator::make($request->all(), $rules, $pesan);
         if ($validator->fails()) {
             return response()->json(['errors' => $validator->errors()])->setStatusCode(400);
@@ -106,13 +114,14 @@ class UserController extends Controller
             $data = [
                 'name' => $request->name,
                 'email' => $request->email,
+                'role_id' => $request->role_id,
             ];
-            
+
             // Jika password diisi, update password
             if ($request->filled('password')) {
                 $data['password'] = Hash::make($request->password);
             }
-            
+
             User::where('id', $user->id)->update($data);
             return response()->json(['success' => "User berhasil diubah"]);
         }
@@ -129,7 +138,7 @@ class UserController extends Controller
 
     public function dataTables(Request $request)
     {
-        $query = User::all();
+        $query = User::with('role')->get();
         return DataTables::of($query)->addColumn('action', function ($row) {
             $actionBtn =
                 '

@@ -36,6 +36,9 @@ $(document).ready(function () {
                 data: "email",
             },
             {
+                data: "role.name",
+            },
+            {
                 data: "action",
                 orderable: true,
                 searchable: true,
@@ -98,6 +101,7 @@ $(document).ready(function () {
                 $("#name").val(response.data.name)
                 $("#email").val(response.data.email)
                 $("#password").val("")
+                $("#role_id").val(response.data.role_id)
                 $("#modal-user .modal-title").html("Ubah User")
                 $("#modal-user .modal-footer").html(`<button class="btn btn-primary" id="update-data" data-id="${id}">Ubah</button>`)
                 $("#modal-user").modal("show")

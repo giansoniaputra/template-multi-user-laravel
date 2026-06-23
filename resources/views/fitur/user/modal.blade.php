@@ -23,6 +23,15 @@
                         <input type="password" name="password" id="password" class="form-control" placeholder="Masukan Password">
                         <small class="text-muted" id="password-hint">Kosongkan jika tidak ingin mengubah password</small>
                     </div>
+                    <div class="form-group">
+                        <label for="role_id">Role</label>&nbsp;<span class="text-danger">*</span>
+                        <select name="role_id" id="role_id" class="form-control">
+                            <option value="">Pilih Role</option>
+                            @foreach($roles as $role)
+                            <option value="{{ $role->id }}">{{ $role->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
                 </form>
             </div>
             <div class="modal-footer" id="btn-action">

@@ -9,16 +9,16 @@
                         <div class="card">
                             <div class="card-header">
                                 <div class="row d-flex justify-content-between">
-                                    <h4 class="card-title">Daftar Jenis Obat</h4>
+                                    <h4 class="card-title">Daftar Kategori Produk</h4>
                                     <button type="button" class="btn btn-info btn-sm waves-effect waves-light" id="btn-add-data">Tambah</button>
                                 </div>
                             </div>
                             <div class="card-body">
-                                <table id="table-jenis-obat" class="table table-striped dt-responsive nowrap">
+                                <table id="table-kategori-produk" class="table table-striped dt-responsive nowrap">
                                     <thead>
                                         <tr>
                                             <th>No</th>
-                                            <th>Jenis Obat</th>
+                                            <th>Nama Kategori</th>
                                             <th>Option</th>
                                         </tr>
                                     </thead>
@@ -33,9 +33,9 @@
         </div>
     </div>
 </div>
-@include('fitur.jenis-obat.modal')
+@include('fitur.kategori-produk.modal')
 @endsection
 @section('js_after')
 @include('script-included.datatables')
-<script src="/assets/page-script/jenis-obat.js"></script>
+<script src="/assets/page-script/kategori-produk.js"></script>
 @endsection

@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\JenisObatController;
+use App\Http\Controllers\KategoriProdukController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\TutorialController;
@@ -84,8 +84,10 @@ Route::middleware(['auth'])->group(function () {
 
         return redirect('/login');
     });
-    Route::resource('/jenis-obat', JenisObatController::class);
-    Route::get('/dataTablesJenisObat', [JenisObatController::class, 'dataTables']);
+    Route::middleware(['permission:kategori-produk.view'])->group(function () {
+        Route::resource('/kategori-produk', KategoriProdukController::class);
+        Route::get('/dataTablesKategoriProduk', [KategoriProdukController::class, 'dataTables']);
+    });
 
     // User Management Routes
     Route::resource('/user', UserController::class)->except(['show']);
@@ -107,7 +109,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/home', function () {
         return view('index', ['title' => 'Welcome ' . auth()->user()->name]);
     })->name('home.alias');
-    
+
     // Tutorial PDF Download
     Route::get('/tutorial/download', [TutorialController::class, 'downloadTutorial'])->name('tutorial.download');
 });

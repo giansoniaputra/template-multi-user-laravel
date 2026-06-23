@@ -15,11 +15,19 @@ class DatabaseSeeder extends Seeder
     {
         // \App\Models\User::factory(10)->create();
 
+        $adminRole = \App\Models\Role::where('name', 'ADMIN')->first();
+        if (!$adminRole) {
+            $adminRole = \App\Models\Role::create([
+                'name' => 'ADMIN',
+                'description' => 'Administrator with full access'
+            ]);
+        }
+
         \App\Models\User::create([
             'name' => 'Admin',
             'email' => 'admin@gmail.com',
             'password' => Hash::make('admin'),
-            'role' => 'ADMIN',
+            'role_id' => $adminRole->id,
         ]);
     }
 }

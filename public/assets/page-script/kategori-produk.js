@@ -1,5 +1,5 @@
 $(document).ready(function () {
-    let table = $("#table-jenis-obat").DataTable({
+    let table = $("#table-kategori-produk").DataTable({
         responsive: true,
         responsive: !0,
         processing: true,
@@ -16,7 +16,7 @@ $(document).ready(function () {
         autoWidth: false,
         serverSide: true,
         ajax: {
-            url: "/dataTablesJenisObat",
+            url: "/dataTablesKategoriProduk",
             type: "GET",
         },
         columns: [
@@ -24,13 +24,13 @@ $(document).ready(function () {
                 data: null,
                 orderable: false,
                 render: function (data, type, row, meta) {
-                    var pageInfo = $("#table-jenis-obat").DataTable().page.info();
+                    var pageInfo = $("#table-kategori-produk").DataTable().page.info();
                     var index = meta.row + pageInfo.start + 1;
                     return index;
                 },
             },
             {
-                data: "jenis_obat",
+                data: "name",
             },
             {
                 data: "action",
@@ -50,19 +50,19 @@ $(document).ready(function () {
     })
 
     $("#btn-add-data").on("click", function () {
-        $("#modal-jenis-obat .modal-title").html("Tambah Jenis Obat")
-        $("#modal-jenis-obat .modal-footer").html(`<button class="btn btn-primary" id="save-data">Tambah</button>`)
-        $("#modal-jenis-obat").modal("show")
+        $("#modal-kategori-produk .modal-title").html("Tambah Kategori Produk")
+        $("#modal-kategori-produk .modal-footer").html(`<button class="btn btn-primary" id="save-data">Tambah</button>`)
+        $("#modal-kategori-produk").modal("show")
     })
 
-    $("#modal-jenis-obat").on("click", "#save-data", function () {
+    $("#modal-kategori-produk").on("click", "#save-data", function () {
         // NProgress.start();
         let button = $(this)
         $(button).attr("disabled", "true");
-        let formdata = $("form[id='form-jenis-obat']").serialize();
+        let formdata = $("form[id='form-kategori-produk']").serialize();
         $.ajax({
             data: formdata,
-            url: "/jenis-obat",
+            url: "/kategori-produk",
             type: "POST",
             dataType: 'json',
             success: function (response) {
@@ -83,29 +83,29 @@ $(document).ready(function () {
         });
     })
 
-    $("#table-jenis-obat").on("click", ".edit-button", function () {
+    $("#table-kategori-produk").on("click", ".edit-button", function () {
         let id = $(this).data("id");
         $.ajax({
-            url: "/jenis-obat/" + id + "/edit",
+            url: "/kategori-produk/" + id + "/edit",
             type: "GET",
             dataType: 'json',
             success: function (response) {
-                $("#jenis_obat").val(response.data.jenis_obat)
-                $("#modal-jenis-obat .modal-title").html("Ubah Jenis Obat")
-                $("#modal-jenis-obat .modal-footer").html(`<button class="btn btn-primary" id="update-data" data-id="${id}">Ubah</button>`)
-                $("#modal-jenis-obat").modal("show")
+                $("#name").val(response.data.name)
+                $("#modal-kategori-produk .modal-title").html("Ubah Kategori Produk")
+                $("#modal-kategori-produk .modal-footer").html(`<button class="btn btn-primary" id="update-data" data-id="${id}">Ubah</button>`)
+                $("#modal-kategori-produk").modal("show")
             }
         });
     })
 
-    $("#modal-jenis-obat").on("click", "#update-data", function () {
+    $("#modal-kategori-produk").on("click", "#update-data", function () {
         let id = $(this).data("id");
         let button = $(this)
         $(button).attr("disabled", "true");
-        let formdata = $("form[id='form-jenis-obat']").serialize();
+        let formdata = $("form[id='form-kategori-produk']").serialize();
         $.ajax({
             data: formdata + "&_method=PUT",
-            url: "/jenis-obat/" + id,
+            url: "/kategori-produk/" + id,
             type: "POST",
             dataType: 'json',
             success: function (response) {
@@ -127,12 +127,12 @@ $(document).ready(function () {
     })
 
     //HAPUS DATA
-    $("#table-jenis-obat").on("click", ".delete-button", function () {
+    $("#table-kategori-produk").on("click", ".delete-button", function () {
         let id = $(this).attr("data-id");
         let token = $(this).attr("data-token");
         Swal.fire({
             title: "Apakah Kamu Yakin?",
-            text: "Kamu akan menghapus data jenis obat!",
+            text: "Kamu akan menghapus data kategori produk!",
             icon: "warning",
             showCancelButton: true,
             confirmButtonColor: "#3085d6",
@@ -145,7 +145,7 @@ $(document).ready(function () {
                         _method: "DELETE",
                         _token: token,
                     },
-                    url: "/jenis-obat/" + id,
+                    url: "/kategori-produk/" + id,
                     type: "POST",
                     dataType: "json",
                     success: function (response) {
@@ -158,13 +158,13 @@ $(document).ready(function () {
     });
     //KOSONGKAN SEMUA INPUTAN
     function reset() {
-        let form = $("form[id='form-jenis-obat']").serializeArray();
+        let form = $("form[id='form-kategori-produk']").serializeArray();
         form.map((a) => {
             $(`#${a.name}`).val("");
         })
-        $("#modal-jenis-obat .modal-title").html("")
-        $("#modal-jenis-obat .modal-footer").html("")
-        $("#modal-jenis-obat").modal("hide")
+        $("#modal-kategori-produk .modal-title").html("")
+        $("#modal-kategori-produk .modal-footer").html("")
+        $("#modal-kategori-produk").modal("hide")
     }
 
     //Hendler Error
@@ -183,7 +183,7 @@ $(document).ready(function () {
                 '<div class="invalid-feedback ml-2"></div>'
             );
 
-            $("#modal-jenis-obat #btn-close").on("click", function () {
+            $("#modal-kategori-produk #btn-close").on("click", function () {
                 inputElement.each(function () {
                     $(this).removeClass("is-invalid");
                 });
@@ -238,12 +238,12 @@ $(document).ready(function () {
             });
             textAreaElement.each(function () {
                 textAreaElement.on("click", function () {
-                    $(this).removeClass("is-invalid");
+                    textAreaElement.removeClass("is-invalid");
                 });
             });
             selectElement.each(function () {
                 selectElement.on("click", function () {
-                    $(this).removeClass("is-invalid");
+                    selectElement.removeClass("is-invalid");
                 });
             });
         });
