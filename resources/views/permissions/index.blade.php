@@ -21,6 +21,7 @@
                                 <th>Route Name</th>
                                 <th>Icon</th>
                                 <th>Order</th>
+                                <th>Parent ID</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
@@ -34,6 +35,7 @@
                                 <td>{{ $permission->route_name }}</td>
                                 <td>{{ $permission->icon }}</td>
                                 <td>{{ $permission->order }}</td>
+                                <td>{{ first_parent_permissions($permission->parent_id)->menu_name ?? '' }}</td>
                                 <td>
                                     @if(auth()->user()->hasPermission('permission.edit'))
                                     <a href="{{ route('permissions.edit', $permission->id) }}" class="btn btn-warning btn-sm">Edit</a>

@@ -61,3 +61,7 @@ function get_parent_permissions($parent)
 {
     return Permission::where('parent_id', $parent)->get();
 }
+function first_parent_permissions($parent)
+{
+    return Permission::where('id', $parent)->first();
+}

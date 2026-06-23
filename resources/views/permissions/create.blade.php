@@ -50,7 +50,9 @@
                         <select class="form-control" name="parent_id" id="parent_id">
                             <option selected value="">Tidak ada</option>
                             @foreach($permissions as $permission)
+                            @if ($permission->menu_name !== null)
                             <option value="{{ $permission->id }}">{{ $permission->menu_name }}</option>
+                            @endif
                             @endforeach
                         </select>
                         {{--<input type="number" class="form-control @error('parent_id') is-invalid @enderror" id="parent_id" name="parent_id" value="{{ old('parent_id') }}"> --}}

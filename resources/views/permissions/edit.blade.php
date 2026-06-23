@@ -51,7 +51,9 @@
                         <select class="form-control" name="parent_id" id="parent_id">
                             <option value="">Tidak ada</option>
                             @foreach($permissions as $permissionss)
+                            @if ($permissionss->menu_name !== null)
                             <option value="{{ $permissionss->id }}" {{ $permission->parent_id == $permissionss->id ? 'selected' : '' }}>{{ $permissionss->menu_name }}</option>
+                            @endif
                             @endforeach
                         </select>
                         @error('parent_id')

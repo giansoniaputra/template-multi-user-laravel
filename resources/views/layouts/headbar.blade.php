@@ -43,6 +43,7 @@
                         </div>
                     </div>
                     @else
+                    @if($childPermission->menu_name !== null)
                     @if($childPermission->route_name)
                     <a href="{{ route($childPermission->route_name) }}" class="dropdown-item">
                         <i class="{{ $childPermission->icon }}">&nbsp;</i>{{ $childPermission->menu_name }}
@@ -51,6 +52,7 @@
                     <a href="#" class="dropdown-item">
                         <i class="{{ $childPermission->icon }}">&nbsp;</i>{{ $childPermission->menu_name }}
                     </a>
+                    @endif
                     @endif
                     @endif
                     @endif
